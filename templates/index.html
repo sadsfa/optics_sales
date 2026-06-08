@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Все продажи</h2>
+  {% if sales %}
+    <table>
+      <thead>
+        <tr>
+          <th>Дата</th>
+          <th>Категория</th>
+          <th>Товар</th>
+          <th>Цена</th>
+          <th>Кол-во</th>
+          <th>Сумма</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in sales %}
+          <tr>
+            <td>{{ s.date }}</td>
+            <td>{{ s.category }}</td>
+            <td>{{ s.product }}</td>
+            <td>{{ s.price }}</td>
+            <td>{{ s.quantity }}</td>
+            <td>{{ s.total }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Нет данных о продажах.</p>
+  {% endif %}
+{% endblock %}

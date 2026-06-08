@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Фильтр по дате</h2>
+  <form method="post">
+    <p><label>С даты: <input type="date" name="start_date"></label></p>
+    <p><label>По дату: <input type="date" name="end_date"></label></p>
+    <button type="submit">Применить фильтр</button>
+  </form>
+
+  {% if filtered %}
+    <h3>Результаты</h3>
+    <table>
+      <thead>
+        <tr><th>Дата</th><th>Категория</th><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th></tr>
+      </thead>
+      <tbody>
+        {% for s in filtered %}
+          <tr>
+            <td>{{ s.date }}</td><td>{{ s.category }}</td><td>{{ s.product }}</td>
+            <td>{{ s.price }}</td><td>{{ s.quantity }}</td><td>{{ s.total }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% elif request.method == 'POST' %}
+    <p>По вашему запросу ничего не найдено.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Отчёт по категориям</h2>
+  <table>
+    <thead>
+      <tr><th>Категория</th><th>Кол-во проданных</th><th>Выручка, руб.</th></tr>
+    </thead>
+    <tbody>
+      {% for cat, stats in report.items() %}
+        <tr>
+          <td>{{ cat }}</td>
+          <td>{{ stats.quantity }}</td>
+          <td>{{ "%.2f"|format(stats.revenue) }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

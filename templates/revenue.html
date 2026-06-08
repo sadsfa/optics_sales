@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Выручка за период</h2>
+  <form method="post">
+    <p><label>С даты: <input type="date" name="start_date" required></label></p>
+    <p><label>По дату: <input type="date" name="end_date" required></label></p>
+    <button type="submit">Рассчитать</button>
+  </form>
+
+  {% if result %}
+    <h3>Результат</h3>
+    <p>Период: с {{ result.start }} по {{ result.end }}</p>
+    <p>Общая выручка: {{ "%.2f"|format(result.revenue) }} руб.</p>
+    <p>Количество продаж: {{ result.count }}</p>
+  {% endif %}
+{% endblock %}
